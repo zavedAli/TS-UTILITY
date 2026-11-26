@@ -74,7 +74,7 @@ export default function RatingsView() {
           </button>
         </div>
 
-        <div style={{ position: 'relative', minWidth: 280, flex: '0 1 360px' }}>
+        <div style={{ position: 'relative', flex: '1 1 240px', width: '100%' }}>
           <Search size={15} color="#9e1b1b" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }} />
           <input
             className="input-field"
@@ -220,7 +220,7 @@ export default function RatingsView() {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                 {replyOpen ? (
-                  <div style={{ display: 'flex', gap: 8, width: '100%' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, width: '100%' }}>
                     <input
                       className="input-field"
                       placeholder="Write official company reply (no promotions or contact info)..."

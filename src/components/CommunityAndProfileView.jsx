@@ -102,9 +102,10 @@ export function QAView() {
         ))}
       </div>
 
-      <form onSubmit={handlePost} className="card" style={{ display: 'flex', gap: 10 }}>
+      <form onSubmit={handlePost} className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
         <input
           className="input-field"
+          style={{ flex: '1 1 200px' }}
           placeholder="Ask a question..."
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}

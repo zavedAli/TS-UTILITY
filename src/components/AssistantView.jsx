@@ -176,7 +176,7 @@ export default function AssistantView() {
           </div>
         </div>
 
-        <div style={{ background: '#080000', border: '1px solid var(--border-subtle)', borderRadius: 12, padding: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <div style={{ background: '#080000', border: '1px solid var(--border-subtle)', borderRadius: 12, padding: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 12 }}>
           <div>
             <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>EST. FUEL COST</div>
             <div style={{ fontSize: 18, fontWeight: 700 }}>${fuelCost.toFixed(2)}</div>

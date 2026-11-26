@@ -77,6 +77,7 @@ export default function MissionTutorial({
 
   return (
     <div
+      className="mission-hud"
       style={{
         position: 'fixed',
         bottom: 24,
