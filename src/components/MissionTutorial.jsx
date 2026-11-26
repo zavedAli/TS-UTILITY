@@ -116,14 +116,14 @@ export default function MissionTutorial({
               </button>
             </div>
             <div style={{ fontSize: 15, fontWeight: 600 }}>
-              You've played through the full Driver, Recruiter, and Admin loop.
+              You've walked through the full Driver, Recruiter, and Admin loop.
             </div>
             <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-              You can now explore any portal freely or restart the mission anytime from the top bar.
+              You can now explore any portal freely or restart the tutorial anytime from the top bar.
             </p>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
               <button className="btn-secondary" onClick={() => onJumpMission(0)}>
-                Replay
+                Restart
               </button>
               <button className="btn-primary" onClick={onExit}>
                 Done

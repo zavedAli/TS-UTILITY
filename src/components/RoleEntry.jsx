@@ -93,7 +93,7 @@ export default function RoleEntry({ onSelectRole, onStartTutorial }) {
 
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
           <button className="btn-secondary" onClick={onStartTutorial} style={{ padding: '10px 18px' }}>
-            <Compass size={15} color="#9e1b1b" /> Play Interactive Tutorial (Driver → Recruiter → Admin)
+            <Compass size={15} color="#9e1b1b" /> Start Interactive Tutorial (Driver → Recruiter → Admin)
           </button>
         </div>
       </div>
