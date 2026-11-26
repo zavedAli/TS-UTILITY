@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeftRight, Compass } from 'lucide-react';
+import { ArrowLeftRight, Compass, Menu } from 'lucide-react';
 import { ROLE_CONFIG } from './config/roles';
 import RoleEntry from './components/RoleEntry';
 import MissionTutorial, { MISSIONS } from './components/MissionTutorial';
@@ -88,6 +88,7 @@ const PAGE_GUIDES = {
 export default function App() {
   const [role, setRole] = useState(null); // null = Role Entry screen
   const [activeTab, setActiveTab] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [missionIndex, setMissionIndex] = useState(null);
   const [pointsBalance, setPointsBalance] = useState(DRIVER_PROFILE.pointsBalance);
   const [pendingPoints, setPendingPoints] = useState(DRIVER_PROFILE.pendingPoints);
@@ -164,17 +165,26 @@ export default function App() {
         pointsBalance={pointsBalance}
         pendingQueueCount={pendingQueueCount}
         onLogout={() => setRole(null)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
       <div className="main-area">
         <header className="topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu size={18} />
+            </button>
             <div className="topbar-title">{TAB_TITLES[activeTab]}</div>
-            <span className="badge badge-outline">{roleMeta.portalTitle}</span>
+            <span className="badge badge-outline desktop-only">{roleMeta.portalTitle}</span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{roleMeta.identity}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="desktop-only" style={{ fontSize: 12, color: 'var(--text-muted)' }}>{roleMeta.identity}</span>
             <button
               className="btn-secondary"
               style={{ padding: '6px 12px', fontSize: 12 }}

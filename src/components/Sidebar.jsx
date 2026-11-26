@@ -2,7 +2,16 @@ import React from 'react';
 import { LogOut } from 'lucide-react';
 import { ROLE_CONFIG } from '../config/roles';
 
-export default function Sidebar({ activeTab, setActiveTab, role, pointsBalance, pendingQueueCount, onLogout }) {
+export default function Sidebar({
+  activeTab,
+  setActiveTab,
+  role,
+  pointsBalance,
+  pendingQueueCount,
+  onLogout,
+  mobileOpen,
+  onCloseMobile,
+}) {
   const config = ROLE_CONFIG[role];
 
   const getBadge = (id) => {
@@ -13,7 +22,9 @@ export default function Sidebar({ activeTab, setActiveTab, role, pointsBalance, 
   };
 
   return (
-    <aside className="sidebar">
+    <>
+      {mobileOpen && <div className="sidebar-backdrop" onClick={onCloseMobile} />}
+      <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
       <div>
         <div className="sidebar-logo">
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
@@ -46,7 +57,10 @@ export default function Sidebar({ activeTab, setActiveTab, role, pointsBalance, 
                   <button
                     key={item.id}
                     className={`nav-item ${activeTab === item.id ? 'active' : ''}`}
-                    onClick={() => setActiveTab(item.id)}
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      if (onCloseMobile) onCloseMobile();
+                    }}
                   >
                     <Icon size={17} strokeWidth={2} />
                     <span>{item.label}</span>
@@ -63,12 +77,16 @@ export default function Sidebar({ activeTab, setActiveTab, role, pointsBalance, 
         <button
           className="nav-item"
           style={{ color: '#9e1b1b', padding: '8px 0' }}
-          onClick={onLogout}
+          onClick={() => {
+            if (onCloseMobile) onCloseMobile();
+            onLogout();
+          }}
         >
           <LogOut size={17} />
           <span>Switch Role / Logout</span>
         </button>
       </div>
     </aside>
+    </>
   );
 }

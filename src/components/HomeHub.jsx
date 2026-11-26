@@ -82,7 +82,7 @@ export default function HomeHub({
         ))}
       </div>
 
-      <div className="split-layout" style={{ gridTemplateColumns: '1fr 320px' }}>
+      <div className="split-layout-right">
         <div className="detail-pane">
           {step === 1 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
