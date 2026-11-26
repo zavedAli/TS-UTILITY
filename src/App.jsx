@@ -22,6 +22,7 @@ const TAB_TITLES = {
   builder: 'Job Posting Builder',
   retention: 'Retention Loop (7/30/60/90d)',
   facility_overview: 'My Facility & Wait Times',
+  facility_loads: 'Facility Loads',
   facility_reviews: 'Driver Reviews & Disputes',
   facility_polls: 'Custom Visit Poll',
   ratings: 'Ratings & Verified Profiles',
@@ -226,7 +227,7 @@ export default function App() {
           {(activeTab === 'inbox' || activeTab === 'builder' || activeTab === 'retention') && (
             <JobsRecruiterView role="recruiter" section={activeTab} />
           )}
-          {(activeTab === 'facility_overview' || activeTab === 'facility_reviews' || activeTab === 'facility_polls') && (
+          {(activeTab === 'facility_overview' || activeTab === 'facility_loads' || activeTab === 'facility_reviews' || activeTab === 'facility_polls') && (
             <FacilityView section={activeTab} />
           )}
           {activeTab === 'ratings' && <RatingsView />}

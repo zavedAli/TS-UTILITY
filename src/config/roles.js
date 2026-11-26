@@ -12,6 +12,7 @@ import {
   BookOpen,
   Truck,
   Building2,
+  Package,
 } from 'lucide-react';
 
 export const ROLE_CONFIG = {
@@ -83,6 +84,7 @@ export const ROLE_CONFIG = {
         label: 'Facility & Dock',
         items: [
           { id: 'facility_overview', label: 'My Facility & Wait Times', icon: Building2 },
+          { id: 'facility_loads', label: 'Loads (Add & View)', icon: Package },
           { id: 'facility_reviews', label: 'Driver Reviews & Disputes', icon: MessageSquare },
           { id: 'facility_polls', label: 'Custom Visit Poll', icon: BarChart3 },
         ],
