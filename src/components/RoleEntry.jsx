@@ -39,7 +39,7 @@ export default function RoleEntry({ onSelectRole, onStartTutorial }) {
         </div>
 
         {/* Role Cards */}
-        <div className="grid-3">
+        <div className="grid-2">
           {roles.map((r) => {
             const Icon = r.icon;
             return (

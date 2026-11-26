@@ -11,6 +11,7 @@ import JobsRecruiterView from './components/JobsRecruiterView';
 import AssistantView from './components/AssistantView';
 import { AdminView, RoadmapView } from './components/AdminAndRoadmapView';
 import { QAView, PointsView, ProfileView } from './components/CommunityAndProfileView';
+import FacilityView from './components/FacilityView';
 import { DRIVER_PROFILE, POINTS_LEDGER, ADMIN_REVIEW_QUEUE } from './data/mockData';
 
 const TAB_TITLES = {
@@ -20,6 +21,9 @@ const TAB_TITLES = {
   inbox: 'Recruiter Inbox',
   builder: 'Job Posting Builder',
   retention: 'Retention Loop (7/30/60/90d)',
+  facility_overview: 'My Facility & Wait Times',
+  facility_reviews: 'Driver Reviews & Disputes',
+  facility_polls: 'Custom Visit Poll',
   ratings: 'Ratings & Verified Profiles',
   qa: 'Q&A Communities',
   assistant: 'AI Assistant & Profit Math',
@@ -221,6 +225,9 @@ export default function App() {
           {activeTab === 'jobs' && <JobsRecruiterView role="driver" />}
           {(activeTab === 'inbox' || activeTab === 'builder' || activeTab === 'retention') && (
             <JobsRecruiterView role="recruiter" section={activeTab} />
+          )}
+          {(activeTab === 'facility_overview' || activeTab === 'facility_reviews' || activeTab === 'facility_polls') && (
+            <FacilityView section={activeTab} />
           )}
           {activeTab === 'ratings' && <RatingsView />}
           {activeTab === 'qa' && <QAView />}

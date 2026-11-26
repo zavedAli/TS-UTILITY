@@ -11,6 +11,7 @@ import {
   Map,
   BookOpen,
   Truck,
+  Building2,
 } from 'lucide-react';
 
 export const ROLE_CONFIG = {
@@ -64,6 +65,31 @@ export const ROLE_CONFIG = {
         label: 'Company Page',
         items: [
           { id: 'ratings', label: 'Reviews & Replies', icon: ShieldCheck },
+          { id: 'guide', label: 'Help', icon: BookOpen },
+        ],
+      },
+    ],
+  },
+  facility: {
+    id: 'facility',
+    label: 'Shipper / Receiver',
+    portalTitle: 'Facility Portal',
+    identity: 'Sysco North Texas • Claimed',
+    summary: 'Benchmark dock wait times, post official replies to driver reviews, and run a check-in poll.',
+    defaultTab: 'facility_overview',
+    icon: Building2,
+    navSections: [
+      {
+        label: 'Facility & Dock',
+        items: [
+          { id: 'facility_overview', label: 'My Facility & Wait Times', icon: Building2 },
+          { id: 'facility_reviews', label: 'Driver Reviews & Disputes', icon: MessageSquare },
+          { id: 'facility_polls', label: 'Custom Visit Poll', icon: BarChart3 },
+        ],
+      },
+      {
+        label: 'Support',
+        items: [
           { id: 'guide', label: 'Help', icon: BookOpen },
         ],
       },
